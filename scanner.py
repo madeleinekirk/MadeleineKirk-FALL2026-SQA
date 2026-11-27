@@ -12,6 +12,9 @@ import numpy as np
 import json
 from sarif_om import *
 from jschema_to_python.to_json import to_json
+import myLogger
+
+logObj = myLogger.giveMeLoggingObject()
 
 '''Global SarifLog Object definition and Rule definition for SLI-KUBE. Rule IDs are ordered by the sequence as it appears in the TOSEM paper'''
 
@@ -68,6 +71,7 @@ def getYAMLFiles(path_to_dir):
            if(os.path.exists(full_p_file)):
              if (full_p_file.endswith( constants.YML_EXTENSION  )  or full_p_file.endswith( constants.YAML_EXTENSION  )  ):
                valid_.append(full_p_file)
+    logObj.info("found %d yaml files in %s", len(valid_), path_to_dir)
     return valid_ 
 
 def isValidUserName(uName): 
@@ -178,6 +182,7 @@ def scanForSecrets(yaml_d):
         # print(keyList)
         if( len(unameList) > 0  )  or ( len(passwList) > 0  ) or ( len(keyList) > 0  ) :
             dic2ret_secret[key_] =  ( unameList, passwList, keyList ) 
+            logObj.warning("hard-coded secret found, key=%s", key_)    # never log the value
     # print(dic2ret_secret)
     return dic2ret_secret
 
@@ -220,6 +225,7 @@ def scanForOverPrivileges(script_path):
                         if(constants.CONTAINER_KW in key_lis_holder) and (constants.SECU_CONT_KW in key_lis_holder) and (constants.PRIVI_KW in key_lis_holder):
                             key_count += 1
                             privi_dict_return[key_count] = value_, key_lis_holder 
+                            logObj.warning("privileged container in %s", script_path)
                             line_number = parser.show_line_for_paths(script_path, constants.PRIVI_KW)
                             for line in line_number:
                                 result= Result(rule_id='SLIKUBE_11',rule_index= 10, level='error',attachments = [] ,message=Message(text=" Privileged securityContext"))
@@ -245,6 +251,7 @@ def scanSingleManifest( path_to_script ):
     it can only do taint tracking for secrets and over privileges 
     '''
     checkVal = parser.checkIfValidK8SYaml( path_to_script )
+    logObj.info("scanning %s, kubernetes=%s", path_to_script, checkVal)
     # print(checkVal) 
     # initializing 
     within_secret_ = []
@@ -619,6 +626,7 @@ def scanDockerSock(path_script ):
             all_values = list( parser.getValuesRecursively(yaml_di)  )
             if (constants.DOCKERSOCK_PATH_KW in all_values):
                 cnt += 1
+                logObj.warning("docker socket mounted in %s", path_script)
                 docker_sock_path = parser.keyMiner(yaml_di, constants.DOCKERSOCK_PATH_KW)
                 # The last element of the http_in_spec is the value so the second last element is a . so third last element of the docker_sock_path is the key
 
@@ -728,6 +736,7 @@ def runScanner(dir2scan):
             else:
                 print("Invalid YAML --> ",yml_)
                 invalid_yaml.append(yml_)
+                logObj.warning("skipped %s: not kubernetes or helm, or could not parse", yml_)
         else:
             print(" Weird YAML --> ",yml_)
             weird_yaml.append(yml_)
@@ -736,6 +745,7 @@ def runScanner(dir2scan):
         #print(sarif_json)       
 
 
+    logObj.info("%d of %d files scanned", val_cnt, len(all_yml_files))
     return all_content, sarif_json
 
 
@@ -973,6 +983,8 @@ def scanForHTTP( path2script ):
                          
     
     # print(sh_files_configmaps) 
+    if http_count > 0:
+        logObj.warning("%d insecure http values in %s", http_count, path2script)
     return sh_files_configmaps
 
 def scanForUnconfinedSeccomp(path_script ):

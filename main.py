@@ -8,6 +8,9 @@ import pandas as pd
 import constants
 import typer
 from pathlib import Path
+import myLogger
+
+logObj = myLogger.giveMeLoggingObject()
 
 def getCountFromAnalysis(ls_):
     list2ret           = []
@@ -54,15 +57,21 @@ def main(directory: Path = typer.Argument(..., exists=True, help="Absolute path 
     Run KubeSec in a Kubernetes directory and get results in a CSV file.
 
     """
-    content_as_ls, sarif_json   = scanner.runScanner( directory )
-    
-    with open("SLIKUBE.sarif", "w") as f:
-      f.write(sarif_json)
+    logObj.info("scan started, folder=%s", directory)
+    try:
+        content_as_ls, sarif_json   = scanner.runScanner( directory )
 
-    df_all          = pd.DataFrame( getCountFromAnalysis( content_as_ls ) )
-    outfile = Path(directory, "slikube_results.csv")
+        with open("SLIKUBE.sarif", "w") as f:
+          f.write(sarif_json)
 
-    df_all.to_csv( outfile, header= constants.CSV_HEADER , index=False, encoding= constants.CSV_ENCODING )
+        df_all          = pd.DataFrame( getCountFromAnalysis( content_as_ls ) )
+        outfile = Path(directory, "slikube_results.csv")
+
+        df_all.to_csv( outfile, header= constants.CSV_HEADER , index=False, encoding= constants.CSV_ENCODING )
+    except Exception:
+        logObj.exception("scan failed, folder=%s", directory)
+        raise
+    logObj.info("scan finished, %d files scanned, wrote %s and SLIKUBE.sarif", len(content_as_ls), outfile)
 
 
 if __name__ == '__main__':

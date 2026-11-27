@@ -14,6 +14,9 @@ import pathlib as pl
 import re
 import subprocess
 import os
+import myLogger
+
+logObj = myLogger.giveMeLoggingObject()
 
 #update basepath
 base_path = r" "
@@ -149,12 +152,15 @@ def checkParseError( path_script ):
         except ruamel.yaml.parser.ParserError as parse_error:
             flag = False
             print(constants.YAML_SKIPPING_TEXT)           
+            logObj.warning("parse error in %s: %s", path_script, parse_error)
         except ruamel.yaml.error.YAMLError as exc:
             flag = False
             print( constants.YAML_SKIPPING_TEXT  )    
+            logObj.warning("yaml error in %s: %s", path_script, exc)
         except UnicodeDecodeError as err_: 
             flag = False
             print( constants.YAML_SKIPPING_TEXT  )
+            logObj.warning("not utf-8: %s", path_script)
     return flag
 
 def loadMultiYAML( script_ ):
@@ -169,10 +175,13 @@ def loadMultiYAML( script_ ):
                 dicts2ret.append( d_ )
         except ruamel.yaml.parser.ParserError as parse_error:
             print(constants.YAML_SKIPPING_TEXT)           
+            logObj.warning("could not load %s: %s", script_, parse_error)
         except ruamel.yaml.error.YAMLError as exc:
             print( constants.YAML_SKIPPING_TEXT  )    
+            logObj.warning("could not load %s: %s", script_, exc)
         except UnicodeDecodeError as err_: 
             print( constants.YAML_SKIPPING_TEXT  )
+            logObj.warning("could not load %s: not utf-8", script_)
         
         path = find_json_path_keys(dicts2ret)
         #print(dicts2ret)
