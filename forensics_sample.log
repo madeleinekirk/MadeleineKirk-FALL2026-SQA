@@ -1,0 +1,109 @@
+2026-11-27 15:59:19 -0600 INFO main.main: scan started, folder=TEST_ARTIFACTS
+2026-11-27 15:59:19 -0600 INFO scanner.getYAMLFiles: found 76 yaml files in TEST_ARTIFACTS
+2026-11-27 15:59:19 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/absent.prome.yaml, kubernetes=True
+2026-11-27 15:59:19 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp_secu_context_miss.yaml, kubernetes=True
+2026-11-27 15:59:20 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.nspace2.yaml, kubernetes=True
+2026-11-27 15:59:20 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/skampi.values.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:20 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/charts.values.yaml, kubernetes=False
+2026-11-27 15:59:20 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=password
+2026-11-27 15:59:20 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=user
+2026-11-27 15:59:20 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso8.yaml, kubernetes=True
+2026-11-27 15:59:20 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/test.sample.pod.yaml, kubernetes=True
+2026-11-27 15:59:20 -0600 WARNING scanner.scanForOverPrivileges: privileged container in TEST_ARTIFACTS/test.sample.pod.yaml
+2026-11-27 15:59:21 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/list.k8s.yml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:21 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/tango.values.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:21 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso4.yaml, kubernetes=True
+2026-11-27 15:59:21 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/tasks.main.yml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:21 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/roll.present.deploy.yaml, kubernetes=True
+2026-11-27 15:59:21 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso5.yaml, kubernetes=True
+2026-11-27 15:59:22 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/nginx.present.yaml, kubernetes=True
+2026-11-27 15:59:22 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/special.secret1.yaml, kubernetes=True
+2026-11-27 15:59:22 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=postgresql-user
+2026-11-27 15:59:22 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=postgresql-password
+2026-11-27 15:59:22 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=rabbitmq-user
+2026-11-27 15:59:22 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=rabbitmq-password
+2026-11-27 15:59:23 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/present.deployment.default.yaml, kubernetes=True
+2026-11-27 15:59:23 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/docker.sock.yaml, kubernetes=True
+2026-11-27 15:59:24 -0600 WARNING scanner.scanDockerSock: docker socket mounted in TEST_ARTIFACTS/docker.sock.yaml
+2026-11-27 15:59:24 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/helm.values.yaml, kubernetes=False
+2026-11-27 15:59:24 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=user
+2026-11-27 15:59:24 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=password
+2026-11-27 15:59:24 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=user
+2026-11-27 15:59:24 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/cap.sys.yaml, kubernetes=True
+2026-11-27 15:59:24 -0600 WARNING scanner.scanForHTTP: 2 insecure http values in TEST_ARTIFACTS/cap.sys.yaml
+2026-11-27 15:59:25 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/present.roll.yaml, kubernetes=True
+2026-11-27 15:59:26 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/githooks.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:26 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso9.yaml, kubernetes=True
+2026-11-27 15:59:26 -0600 WARNING scanner.scanForHTTP: 1 insecure http values in TEST_ARTIFACTS/fp.no.reso9.yaml
+2026-11-27 15:59:26 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/calico.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:26 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.nspace3.yaml, kubernetes=True
+2026-11-27 15:59:26 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/sni.values.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:26 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/start_vault_temp.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:26 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/no.secu.nfs.yaml, kubernetes=True
+2026-11-27 15:59:26 -0600 WARNING scanner.scanForOverPrivileges: privileged container in TEST_ARTIFACTS/no.secu.nfs.yaml
+2026-11-27 15:59:26 -0600 WARNING scanner.scanForHTTP: 2 insecure http values in TEST_ARTIFACTS/no.secu.nfs.yaml
+2026-11-27 15:59:27 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/no.secu.present.yaml, kubernetes=True
+2026-11-27 15:59:27 -0600 WARNING scanner.scanDockerSock: docker socket mounted in TEST_ARTIFACTS/no.secu.present.yaml
+2026-11-27 15:59:27 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/artifact.nfs.server.yaml, kubernetes=True
+2026-11-27 15:59:27 -0600 WARNING scanner.scanForOverPrivileges: privileged container in TEST_ARTIFACTS/artifact.nfs.server.yaml
+2026-11-27 15:59:27 -0600 WARNING scanner.scanForHTTP: 2 insecure http values in TEST_ARTIFACTS/artifact.nfs.server.yaml
+2026-11-27 15:59:27 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso2.yaml, kubernetes=True
+2026-11-27 15:59:28 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/reso.app.yml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:28 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.seccomp.unconfined.yaml, kubernetes=True
+2026-11-27 15:59:28 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/minecraft.values.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:28 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/absent.ingress.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:28 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/dataimage.airflowimage.manifests.deployment.yaml, kubernetes=True
+2026-11-27 15:59:29 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/php.roll.present.yaml, kubernetes=True
+2026-11-27 15:59:30 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/sample-nfs-server.yaml, kubernetes=True
+2026-11-27 15:59:30 -0600 WARNING scanner.scanForOverPrivileges: privileged container in TEST_ARTIFACTS/sample-nfs-server.yaml
+2026-11-27 15:59:30 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/tp_secu_context_miss.yaml, kubernetes=True
+2026-11-27 15:59:30 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/helm.stackgres.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:30 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/k8s.doc.network.yaml, kubernetes=True
+2026-11-27 15:59:30 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.http.yaml, kubernetes=True
+2026-11-27 15:59:31 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/bootstrap.debian.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:31 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/tp.default.nspace.yaml, kubernetes=True
+2026-11-27 15:59:31 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso3.yaml, kubernetes=True
+2026-11-27 15:59:31 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=password.properties
+2026-11-27 15:59:31 -0600 WARNING scanner.scanForSecrets: hard-coded secret found, key=username.properties
+2026-11-27 15:59:31 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/present.default.ksql.yaml, kubernetes=True
+2026-11-27 15:59:32 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/keycloak.values.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:32 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/fp.concourse.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:32 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/empty.yml, kubernetes=True
+2026-11-27 15:59:32 -0600 WARNING scanner.scanForHTTP: 1 insecure http values in TEST_ARTIFACTS/empty.yml
+2026-11-27 15:59:33 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/hello.values.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:33 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/kubecf.values.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:33 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/bakis.rs.yaml, kubernetes=True
+2026-11-27 15:59:33 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/cap-module-ostk.yaml, kubernetes=True
+2026-11-27 15:59:34 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/host-net-tp.yaml, kubernetes=True
+2026-11-27 15:59:34 -0600 WARNING scanner.scanForHTTP: 1 insecure http values in TEST_ARTIFACTS/host-net-tp.yaml
+2026-11-27 15:59:34 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/tp.nsp.dflt.yaml, kubernetes=True
+2026-11-27 15:59:34 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/gcr.deployment.yaml, kubernetes=True
+2026-11-27 15:59:35 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/deamonset1.yaml, kubernetes=True
+2026-11-27 15:59:35 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.secu.cont.yaml, kubernetes=True
+2026-11-27 15:59:35 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/cluster.svc.v.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:35 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/multi.doc.yaml, kubernetes=True
+2026-11-27 15:59:35 -0600 WARNING scanner.scanForOverPrivileges: privileged container in TEST_ARTIFACTS/multi.doc.yaml
+2026-11-27 15:59:35 -0600 WARNING scanner.scanForHTTP: 2 insecure http values in TEST_ARTIFACTS/multi.doc.yaml
+2026-11-27 15:59:36 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/present.varnish.yaml, kubernetes=True
+2026-11-27 15:59:37 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/tp.seccomp.unconfined.yaml, kubernetes=True
+2026-11-27 15:59:37 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/host-ipc-pid-true.yaml, kubernetes=True
+2026-11-27 15:59:37 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso1.yaml, kubernetes=True
+2026-11-27 15:59:37 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/nginx.deployment.result.yaml, kubernetes=True
+2026-11-27 15:59:38 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.glance.pv.yaml, kubernetes=True
+2026-11-27 15:59:38 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso6.yaml, kubernetes=True
+2026-11-27 15:59:38 -0600 WARNING scanner.scanForHTTP: 1 insecure http values in TEST_ARTIFACTS/fp.no.reso6.yaml
+2026-11-27 15:59:38 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/allow.privilege.yaml, kubernetes=True
+2026-11-27 15:59:38 -0600 WARNING scanner.scanForOverPrivileges: privileged container in TEST_ARTIFACTS/allow.privilege.yaml
+2026-11-27 15:59:38 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/nextcloud.values.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:38 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso10.yaml, kubernetes=True
+2026-11-27 15:59:39 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.no.reso7.yaml, kubernetes=True
+2026-11-27 15:59:39 -0600 WARNING scanner.scanForHTTP: 1 insecure http values in TEST_ARTIFACTS/fp.no.reso7.yaml
+2026-11-27 15:59:39 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/tp.host.net2.yaml, kubernetes=True
+2026-11-27 15:59:40 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/fp.nspace1.yaml, kubernetes=True
+2026-11-27 15:59:41 -0600 WARNING scanner.runScanner: skipped TEST_ARTIFACTS/no.kind.yaml: not kubernetes or helm, or could not parse
+2026-11-27 15:59:41 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/absent.default1.yaml, kubernetes=True
+2026-11-27 15:59:41 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/roll.present.demo.yaml, kubernetes=True
+2026-11-27 15:59:41 -0600 INFO scanner.scanSingleManifest: scanning TEST_ARTIFACTS/ANOTHER.DOCKERSOCK.yaml, kubernetes=True
+2026-11-27 15:59:41 -0600 WARNING scanner.scanDockerSock: docker socket mounted in TEST_ARTIFACTS/ANOTHER.DOCKERSOCK.yaml
+2026-11-27 15:59:41 -0600 INFO scanner.runScanner: 56 of 76 files scanned
+2026-11-27 15:59:41 -0600 INFO main.main: scan finished, 56 files scanned, wrote TEST_ARTIFACTS/slikube_results.csv and SLIKUBE.sarif

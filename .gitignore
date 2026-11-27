@@ -169,3 +169,4 @@ fuzz_testcases/
 .coverage
 htmlcov/
 forensics.log
+!forensics_sample.log
