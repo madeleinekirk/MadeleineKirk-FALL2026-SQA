@@ -1,0 +1,96 @@
+Part 1: running main.py on bad files
+Crash  fuzz_testcases/tc1_invalid_utf8/tc1_invalid_utf8.yaml  ->  ValueError: Writing 0 cols but got 22 aliases
+Crash  fuzz_testcases/tc2_empty/tc2_empty.yaml  ->  ValueError: Writing 0 cols but got 22 aliases
+Crash  fuzz_testcases/tc3_huge/tc3_huge.yaml  ->  ValueError: Writing 0 cols but got 22 aliases
+Crash  fuzz_testcases/tc4_nulls/tc4_nulls.yaml  ->  ValueError: Writing 0 cols but got 22 aliases
+Crash  fuzz_testcases/tc5_binary/tc5_binary.yaml  ->  ValueError: Writing 0 cols but got 22 aliases
+Crash  fuzz_testcases/tc6_empty_list/tc6_empty_list.yaml  ->  IndexError: list index out of range
+Crash  fuzz_testcases/tc7_recursive_anchor/tc7_recursive_anchor.yaml  ->  RecursionError: maximum recursion depth exceeded while calling a Python object
+Crash  fuzz_testcases/tc8_complex_key/tc8_complex_key.yaml  ->  TypeError: expected string or bytes-like object
+Crash  fuzz_testcases/tc9_naughty_strings/tc9_naughty_strings.yaml  ->  ValueError: Writing 0 cols but got 22 aliases
+
+Part 2: fuzzing 10 methods, 500 calls each
+Crash  parser.checkIfWeirdYAML  ->  4 crash types, 0 hangs
+         TypeError: a bytes-like object is required, not 'str'
+             input: b'\x00\x01\x0...c\xfd\xfe\xff'
+         TypeError: argument of type 'int' is not iterable
+             input: 71
+         TypeError: argument of type 'NoneType' is not iterable
+             input: None
+         TypeError: argument of type 'float' is not iterable
+             input: 1.5
+Crash  parser.keyMiner  ->  1 crash types, 0 hangs
+         RecursionError: maximum recursion depth exceeded while calling a Python object
+             input: {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {...}}}}}}}
+Crash  parser.getKeyRecursively  ->  1 crash types, 0 hangs
+         RecursionError: maximum recursion depth exceeded while calling a Python object
+             input: {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {...}}}}}}}
+Crash  parser.getValuesRecursively  ->  1 crash types, 0 hangs
+         RecursionError: maximum recursion depth exceeded while calling a Python object
+             input: {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {...}}}}}}}
+Crash  parser.getValsFromKey  ->  1 crash types, 0 hangs
+         RecursionError: maximum recursion depth exceeded while calling a Python object
+             input: {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {...}}}}}}}
+Crash  parser.getSingleDict4MultiDocs  ->  7 crash types, 5 hangs
+         IndexError: list index out of range
+             input: [[]]
+         TypeError: 'int' object is not iterable
+             input: -665
+         TypeError: can only concatenate tuple (not "str") to tuple
+             input: {'operator': {'image': {'n...fNotPresent'}}, 'restapi': {'name': 'sta...fNotPresent'}}, 'adminui': {'name': 'sta... 'ClusterIP'}}, 'rbac': {'create': True}, ...}
+         TypeError: 'float' object is not iterable
+             input: nan
+         TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
+             input: {'operator': {'image': {'n...fNotPresent'}}, 'restapi': {'name': 'sta...fNotPresent'}}, 'adminui': {'name': 'sta... 'ClusterIP'}}, 'serviceAccount': {'create': True}, ...}
+         TypeError: unsupported operand type(s) for +: 'int' and 'str'
+             input: {'operator': {'image': {'n...fNotPresent'}}, 'restapi': {'name': 'sta...fNotPresent'}}, 'adminui': {'name': 'sta... 'ClusterIP'}}, 'serviceAccount': {'create': True}, ...}
+         TypeError: 'NoneType' object is not iterable
+             input: None
+Crash  scanner.getItemFromSecret  ->  14 crash types, 0 hangs
+         KeyError: 1
+             input: {'level2999': {'level2998': {'level2997': {'level2996': {'level2995': {'level2994': {...}}}}}}}
+         KeyError: 0
+             input: {'spec': {'containers': [{'password': 'hunter22'}]}}
+         KeyError: 3
+             input: {'adminui': {'name': 'sta... 'ClusterIP'}}, 'authentication': '', 'cert': {'autoapprove': True}, 'deploy': {'operator': ...estapi': True}, ...}
+         AttributeError: 'list' object has no attribute 'items'
+             input: []
+         AttributeError: 'bytes' object has no attribute 'items'
+             input: b'\x00\x01\x0...c\xfd\xfe\xff'
+         IndexError: string index out of range
+             input: {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {...}}}}}}}
+         AttributeError: 'str' object has no attribute 'items'
+             input: '%d'
+         AttributeError: 'tuple' object has no attribute 'items'
+             input: ()
+         KeyError: 2
+             input: {'level2999': {'level2998': {'level2997': {'level2996': {'level2995': {'level2994': {...}}}}}}}
+         TypeError: 'int' object is not subscriptable
+             input: {'k0': 0, 'k1': 1, 'k10': 10, 'k100': 100, ...}
+         AttributeError: 'int' object has no attribute 'items'
+             input: 18446744073709551616
+         AttributeError: 'float' object has no attribute 'items'
+             input: 1.5
+         IndexError: tuple index out of range
+             input: {'user': (['admin'], [], [])}
+         AttributeError: 'NoneType' object has no attribute 'items'
+             input: None
+Crash  scanner.scanForSecrets  ->  1 crash types, 3 hangs
+         RecursionError: maximum recursion depth exceeded while calling a Python object
+             input: {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {...}}}}}}}
+Crash  graphtaint.constructHelmString  ->  7 crash types, 0 hangs
+         ValueError: too many values to unpack (expected 3)
+             input: '👾 🙇 💁 🙅 🙆 🙋 🙎 🙍'
+         ValueError: not enough values to unpack (expected 3, got 1)
+             input: {'level2999': {'level2998': {'level2997': {'level2996': {'level2995': {'level2994': {...}}}}}}}
+         ValueError: not enough values to unpack (expected 3, got 0)
+             input: {}
+         ValueError: not enough values to unpack (expected 3, got 2)
+             input: '""'
+         TypeError: cannot unpack non-iterable int object
+             input: 0
+         TypeError: cannot unpack non-iterable float object
+             input: nan
+         TypeError: cannot unpack non-iterable NoneType object
+             input: None
+Ok     scanner.checkIfValidSecret  ->  0 crash types, 0 hangs
