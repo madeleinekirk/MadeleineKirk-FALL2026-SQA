@@ -165,3 +165,6 @@ SQA-TODO.md
 scan_output.txt
 SLIKUBE.sarif
 TEST_ARTIFACTS/slikube_results.csv
+fuzz_testcases/
+.coverage
+htmlcov/

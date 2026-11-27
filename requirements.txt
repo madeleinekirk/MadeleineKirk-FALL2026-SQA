@@ -6,3 +6,4 @@ sarif-om
 jschema-to-python
 typer
 pytest
+coverage
