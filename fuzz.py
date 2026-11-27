@@ -2,6 +2,7 @@ import contextlib
 import copy
 import io
 import json
+import logging
 import os
 import random
 import reprlib
@@ -16,6 +17,7 @@ import scanner
 import graphtaint
 
 random.seed(2026)
+logging.disable(logging.CRITICAL)      # keep fuzz inputs out of forensics.log
 CALLS = 500
 
 with open("fuzz_data/blns.json") as fh:
