@@ -1,37 +1,56 @@
-name: Build KubeTaint  
+name: SQA CI
 
+# run on every push and PR to main, or manually from the Actions tab
 on:
   push:
-    branches: [ slikube-enhancement, master ]
+    branches: [ main ]
   pull_request:
-     branches: [ master ]
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
+
     - name: Set up Python 3.11
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v5
       with:
-        python-version: 3.11
-    # - name: Install Conda
-    #   uses: conda-incubator/setup-miniconda@v2
-        
-    - name: Install Python Dependencies
-      run: | 
-        # conda env create -f environment.yml
-        # conda activate slikube-enhancement        
-        python -m pip install --upgrade pip
-        pip install flake8 pytest
-        pip install requests
-        pip install pandas
-        pip install PyYAML
-        pip install ruamel.yaml
-        pip install pathlib
-        # if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: Run integration and taint-related tests 
+        python-version: "3.11"
+
+    - name: Install dependencies
       run: |
-        python TEST_PARSING.py  
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    # the scanner needs yq, it comes preinstalled on GitHub's Ubuntu runners
+    - name: Check yq
+      run: yq --version
+
+    # tests that need the professor's files get skipped
+    - name: Run unit tests
+      run: python -m pytest TEST_PARSING.py TEST_SCANNING.py TEST_GRAPH.py TEST_INTEGRATION.py -rs
+
+    - name: Run scanner on test files
+      run: python main.py TEST_ARTIFACTS
+
+    - name: Run fuzzer with coverage
+      run: |
+        coverage run --branch fuzz.py
+        coverage report --include=parser.py,scanner.py,graphtaint.py
+        coverage html --include=parser.py,scanner.py,graphtaint.py
+
+    # keep the results even if a step fails
+    - name: Upload results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: sqa-results
+        path: |
+          crashes/
+          htmlcov/
+          forensics.log
+          SLIKUBE.sarif
+          TEST_ARTIFACTS/slikube_results.csv
