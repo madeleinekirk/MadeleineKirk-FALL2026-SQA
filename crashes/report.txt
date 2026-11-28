@@ -6,7 +6,7 @@ Crash  fuzz_testcases/tc4_nulls/tc4_nulls.yaml  ->  ValueError: Writing 0 cols b
 Crash  fuzz_testcases/tc5_binary/tc5_binary.yaml  ->  ValueError: Writing 0 cols but got 22 aliases
 Crash  fuzz_testcases/tc6_empty_list/tc6_empty_list.yaml  ->  IndexError: list index out of range
 Crash  fuzz_testcases/tc7_recursive_anchor/tc7_recursive_anchor.yaml  ->  RecursionError: maximum recursion depth exceeded while calling a Python object
-Crash  fuzz_testcases/tc8_complex_key/tc8_complex_key.yaml  ->  TypeError: expected string or bytes-like object
+Crash  fuzz_testcases/tc8_complex_key/tc8_complex_key.yaml  ->  TypeError: expected string or bytes-like object, got 'CommentedKeySeq'
 Crash  fuzz_testcases/tc9_naughty_strings/tc9_naughty_strings.yaml  ->  ValueError: Writing 0 cols but got 22 aliases
 
 Part 2: fuzzing 10 methods, 500 calls each
@@ -20,10 +20,10 @@ Crash  parser.checkIfWeirdYAML  ->  4 crash types, 0 hangs
          TypeError: argument of type 'float' is not iterable
              input: 1.5
 Crash  parser.keyMiner  ->  1 crash types, 0 hangs
-         RecursionError: maximum recursion depth exceeded while calling a Python object
+         RecursionError: maximum recursion depth exceeded in comparison
              input: {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {...}}}}}}}
 Crash  parser.getKeyRecursively  ->  1 crash types, 0 hangs
-         RecursionError: maximum recursion depth exceeded while calling a Python object
+         RecursionError: maximum recursion depth exceeded
              input: {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {...}}}}}}}
 Crash  parser.getValuesRecursively  ->  1 crash types, 0 hangs
          RecursionError: maximum recursion depth exceeded while calling a Python object
@@ -76,7 +76,7 @@ Crash  scanner.getItemFromSecret  ->  14 crash types, 0 hangs
          AttributeError: 'NoneType' object has no attribute 'items'
              input: None
 Crash  scanner.scanForSecrets  ->  1 crash types, 3 hangs
-         RecursionError: maximum recursion depth exceeded while calling a Python object
+         RecursionError: maximum recursion depth exceeded
              input: {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {'kind': 'Pod', 'spec': {...}}}}}}}
 Crash  graphtaint.constructHelmString  ->  7 crash types, 0 hangs
          ValueError: too many values to unpack (expected 3)
