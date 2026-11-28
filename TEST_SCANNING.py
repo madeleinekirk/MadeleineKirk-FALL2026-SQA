@@ -132,6 +132,7 @@ class TestScanning( unittest.TestCase ):
         self.assertEqual(oracle_value, len(within[0])  + len(within[1]) + len(within[2]) ,  TEST_CONSTANTS._common_error_string + str(oracle_value)  )    
 
 
+@unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
 class TestFalsePositives( unittest.TestCase ):
 
     def testSecret1(self):     
@@ -398,18 +399,21 @@ class TestDefaultNamespace( unittest.TestCase ):
         self.assertEqual( oracle_value,  len( res_dic[1] ) ,    TEST_CONSTANTS._common_error_string + str(oracle_value)  )  
 
 
+    @unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
     def testTaintPresence1(self):     
         oracle_value = 1
         scriptName   = TEST_CONSTANTS._dflt_nspace_yaml4 
         res_dic = scanner.scanForDefaultNamespace( scriptName ) 
         self.assertEqual( oracle_value,  len( res_dic ) ,    TEST_CONSTANTS._common_error_string + str(oracle_value)  )  
 
+    @unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
     def testTaintPresence2(self):     
         oracle_value = 2
         scriptName   = TEST_CONSTANTS._dflt_nspace_yaml4 
         res_dic = scanner.scanForDefaultNamespace( scriptName )
         self.assertEqual( oracle_value,  len( res_dic[1][0] ) ,    TEST_CONSTANTS._common_error_string + str(oracle_value)  )  
 
+    @unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
     def testTaintPresence3(self):     
         oracle_value = TEST_CONSTANTS.test_sink_nspace_yam 
         scriptName   = TEST_CONSTANTS._dflt_nspace_yaml4 
@@ -450,18 +454,21 @@ class TestDefaultNamespace( unittest.TestCase ):
 
 class TestResourceLimits( unittest.TestCase ):
 
+    @unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
     def testAbsent1(self):     
         oracle_value = 0
         scriptName   = TEST_CONSTANTS.reso_yaml1
         res_dic = scanner.scanForResourceLimits( scriptName ) 
         self.assertEqual( oracle_value,  len( res_dic ) ,    TEST_CONSTANTS._common_error_string + str(oracle_value)  ) 
 
+    @unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
     def testAbsent2(self):     
         oracle_value = 0
         scriptName   = TEST_CONSTANTS.reso_yaml3 
         res_dic = scanner.scanForResourceLimits( scriptName ) 
         self.assertEqual( oracle_value,  len( res_dic ) ,    TEST_CONSTANTS._common_error_string + str(oracle_value)  ) 
 
+    @unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
     def testAbsent3(self):     
         oracle_value = 0
         scriptName   = TEST_CONSTANTS.reso_yaml4 

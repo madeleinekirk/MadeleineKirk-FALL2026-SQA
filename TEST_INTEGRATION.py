@@ -11,6 +11,7 @@ import scanner
 import pandas as pd 
 import constants 
 
+@unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
 class TestSimpleIntegration( unittest.TestCase ):
 
     def testOutputColums(self):     
@@ -42,6 +43,7 @@ class TestSimpleIntegration( unittest.TestCase ):
 
 
 
+@unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
 class TestIntegrationCount( unittest.TestCase ):
 
     def testWithinSecretCount1(self):     

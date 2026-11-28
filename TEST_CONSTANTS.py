@@ -4,6 +4,11 @@ April 30, 2021
 Placeholder to save test constants 
 '''
 
+import os
+# tests that use these paths only work on the professor's computer
+_prof_files = os.path.exists('/Users/arahman/K8S_REPOS/')
+_prof_skip  = "needs files from the professor's computer"
+
 _test_yaml          = 'TEST_ARTIFACTS/dataimage.airflowimage.manifests.deployment.yaml'
 _secret_yaml1       = 'TEST_ARTIFACTS/helm.values.yaml'
 _secret_yaml2       = 'TEST_ARTIFACTS/tango.values.yaml'

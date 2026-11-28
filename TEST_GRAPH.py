@@ -10,6 +10,7 @@ import parser
 import graphtaint
 import scanner
 
+@unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
 class TestSecretGraphs( unittest.TestCase ):
 
     def testHelmGraphV1(self):     
@@ -67,6 +68,7 @@ class TestSecretGraphs( unittest.TestCase ):
         self.assertEqual( len(within_match[0]) + len(within_match[1]) + len(within_match[2]) , oracle_value ,   TEST_CONSTANTS._common_error_string + str(oracle_value)  )                           
 
 
+@unittest.skipUnless(TEST_CONSTANTS._prof_files, TEST_CONSTANTS._prof_skip)
 class TestHTTPGraphs( unittest.TestCase ):
 
     def testHTTPGraphV1(self):     
