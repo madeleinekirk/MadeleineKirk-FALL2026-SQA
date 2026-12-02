@@ -1,8 +1,23 @@
+# MadeleineKirk-FALL2026-SQA
+
+COMP 5710/6710 Software Quality Assurance semester project, Fall 2026.
+
+## Team
+
+**Team name:** MadeleineKirk
+
+| Member | Email |
+|---|---|
+| Madeleine Kirk | mfk0012@auburn.edu |
+
+
+## Original README
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) 
 
 [![forthebadge made-with-python](http://ForTheBadge.com/images/badges/made-with-python.svg)](https://www.python.org/)
 
-[![Actions Status](https://github.com/paser-group/KubeSec/workflows/Build%20KubeTaint/badge.svg)](https://github.com/Build%20TaintPupp/actions)
+[![SQA CI](https://github.com/madeleinekirk/MadeleineKirk-FALL2026-SQA/actions/workflows/python.build.yml/badge.svg)](https://github.com/madeleinekirk/MadeleineKirk-FALL2026-SQA/actions/workflows/python.build.yml)
 
 
 # Taintube: Taint Tracking for Security Analysis of Kubernetes Manifests 
