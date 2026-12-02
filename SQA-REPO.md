@@ -28,14 +28,10 @@ Before any of this could be done, the tool had to be made runnable. It crashed o
 
 The tool didn't run when I first unpacked it, so I had to fix a few things before I could start on the QA tasks:
 
-**`main.py` crashed on startup** (`335bd71`). 
-- It was missing the `typer` and `Path` imports and called `main()` directly, so I added the imports and changed it to `typer.run(main)`.
-**`requirements.txt` wouldn't install** (`1e3f265`).
-- It was a UTF-16 `pip freeze` of 120 packages, some Windows-only. I replaced it with just the 8 packages the code imports, plus `coverage`. The original is still in `requirements-original.txt`.
-**The scan crashed on `cap.sys.yaml`** (`94e5d3c`) with `KeyError: '2'`. 
-- I changed `key_jsonpath_mapping[key]` to `.get(key)` in `parser.py`.
-**`.gitignore`** (`6edb417`, `62f7162`). 
-- I added `.DS_Store`, my venv and generated files like `forensics.log`, `htmlcov/` and `fuzz_testcases/`.
+- **`main.py` crashed on startup** (`335bd71`). It was missing the `typer` and `Path` imports and called `main()` directly, so I added the imports and changed it to `typer.run(main)`.
+- **`requirements.txt` wouldn't install** (`1e3f265`). It was a UTF-16 `pip freeze` of 120 packages, some Windows-only. I replaced it with just the 8 packages the code imports, plus `coverage`. The original is still in `requirements-original.txt`.
+- **The scan crashed on `cap.sys.yaml`** (`94e5d3c`) with `KeyError: '2'`. I changed `key_jsonpath_mapping[key]` to `.get(key)` in `parser.py`.
+- **`.gitignore`** (`6edb417`, `62f7162`). I added `.DS_Store`, my venv and generated files like `forensics.log`, `htmlcov/` and `fuzz_testcases/`.
 
 Apart from these, the logging, and the test updates in section 2.4, I didn't change the original code.
 
