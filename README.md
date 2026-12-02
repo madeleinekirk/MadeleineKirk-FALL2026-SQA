@@ -1,6 +1,6 @@
 # MadeleineKirk-FALL2026-SQA
 
-COMP 5710/6710 Software Quality Assurance semester project, Fall 2026.
+COMP 6710-D01 Software Quality Assurance semester project, Fall 2026
 
 ## Team
 
